@@ -2,82 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom animations for Liquid Glass Button */
-@keyframes liquid-glow {
-
-  0%,
-  100% {
-    opacity: 0.5;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-@keyframes liquid-ripple {
-  0% {
-    transform: scale(0);
-    opacity: 1;
-  }
-
-  100% {
-    transform: scale(4);
-    opacity: 0;
-  }
-}
-
-@keyframes liquid-shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
-
 @layer base {
   :root {
-    /* Color negro personalizado del proyecto */
     --black-custom: #212121;
-    --black-custom-rgb: 33, 33, 33;
 
-    /* Fondo general más suave - Cararra */
-    --background: 30 14% 96%;
-    /* #F5F4F2 - Cararra */
-    --foreground: 0 0% 0%;
-
-    --card: 45 15% 94%;
-    /* Slightly darker than background for contrast */
-    --card-foreground: 0 0% 0%;
-
+    --background: 40 13% 95%;
+    --foreground: 0 0% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
-
-    --primary: 0 0% 0%;
+    --popover-foreground: 0 0% 13%;
+    --primary: 0 0% 13%;
     --primary-foreground: 0 0% 100%;
-
     --secondary: 45 12% 93%;
     --secondary-foreground: 0 0% 10%;
-
     --muted: 45 10% 92%;
-    --muted-foreground: 0 0% 45%;
-
+    --muted-foreground: 0 0% 40%;
     --accent: 0 0% 90%;
     --accent-foreground: 0 0% 10%;
-
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 0 0% 0%;
-
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 0 0% 13%;
     --radius: 0.5rem;
 
     --sidebar-background: 45 18% 95%;
@@ -90,408 +37,84 @@
     --sidebar-ring: 0 0% 0%;
   }
 
-  .dark {
-    --background: 0 0% 5%;
-    --foreground: 0 0% 95%;
-    --card: 0 0% 5%;
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 95%;
-    --muted: 0 0% 10%;
-    --muted-foreground: 0 0% 65%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 95%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 95%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 0 0% 100%;
-    --sidebar-background: 0 0% 5%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 0 0% 10%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 0 0% 100%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
   }
 
-  html,
   body {
-    overflow-x: hidden;
-    margin: 0 !important;
-    padding: 0 !important;
+    @apply bg-offwhite font-sans text-black antialiased;
   }
 
-  /* Prevent body scroll in admin panel - only main content should scroll */
-  html.admin-panel,
-  body.admin-panel {
-    overflow: hidden !important;
-    height: 100vh !important;
-    max-height: 100vh !important;
-    width: 100% !important;
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-black;
   }
 
-  body.admin-panel #root {
-    height: 100vh !important;
-    max-height: 100vh !important;
-    overflow: hidden !important;
-  }
-
-  body.admin-panel [data-admin-layout] {
-    height: 100vh !important;
-    max-height: 100vh !important;
-    overflow: hidden !important;
-  }
-
-  body.admin-panel main[data-admin-main] {
-    height: 100% !important;
-    max-height: 100% !important;
-    overflow: hidden !important;
-    position: relative !important;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-    font-family: "Inter", sans-serif !important;
-    background-color: #F5F4F2 !important;
-  }
-
-  html {
-    background-color: #F5F4F2 !important;
-  }
-
-  #root {
-    background-color: #F5F4F2 !important;
-  }
-
-  /* Admin panel dark theme override */
-  body.admin-panel,
-  body.admin-panel #root {
-    background-color: #0a0a0a !important;
-  }
-
-  /* Override main background for admin panel */
-  body.admin-panel main,
-  body.admin-panel [data-admin-layout] main {
-    background-color: #0a0a0a !important;
-  }
-
-  .min-h-screen {
-    background-color: #F5F4F2 !important;
-  }
-
-  /* Forzar el color de fondo Cararra solo en main y divs con "section" en la clase, pero NO en elementos section */
-  main {
-    background-color: #F5F4F2 !important;
-  }
-
-  /* Override main background for admin panel - must be after the general main rule */
-  body.admin-panel main,
-  body.admin-panel [data-admin-layout] main,
-  body.admin-panel main[data-admin-main] {
-    background-color: #0a0a0a !important;
-  }
-
-  /* Solo aplicar a divs con "section" en el nombre de clase, no a elementos <section> */
-  div[class*="section"]:not([style*="background"]):not([class*="bg-"]) {
-    background-color: #F5F4F2 !important;
-  }
-
-  /* Configuración de fuentes para diferentes elementos */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: "Inter", sans-serif !important;
-  }
-
-  h1,
-  h1.tracking-tight,
-  h1[class*="tracking"] {
-    letter-spacing: -0.05em !important;
-  }
-
-  p {
-    font-family: "Inter", sans-serif !important;
-    line-height: 1.2em !important;
-    letter-spacing: 0 !important;
-    font-size: 16px !important;
-    text-align: start !important;
-    font-weight: 400 !important;
-    text-wrap: pretty !important;
-  }
-
-  span,
-  div,
-  li {
-    font-family: "Inter", sans-serif !important;
-  }
-
-  button,
-  .btn,
-  .glass-button,
-  .glass-button-dark,
-  button[class*="font-"],
-  .btn[class*="font-"],
-  [class*="glass-button"][class*="font-"],
-  button.font-medium,
-  button.font-semibold,
-  button.font-bold,
-  .font-medium button,
-  .font-semibold button,
-  .font-bold button {
-    font-family: "Inter", sans-serif !important;
-  }
-
-  /* Estilos para texto seleccionado */
   ::selection {
-    background-color: var(--black-custom);
-    color: #ffffff;
+    @apply bg-black text-white;
   }
 
-  ::-moz-selection {
-    background-color: var(--black-custom);
-    color: #ffffff;
+  /* Panel de gestión: fondo oscuro y solo se desplaza el contenido. */
+  html.admin-panel,
+  body.admin-panel,
+  body.admin-panel #root,
+  body.admin-panel [data-admin-layout] {
+    height: 100vh;
+    overflow: hidden;
+    background-color: #0a0a0a;
   }
 
-  /* Asegurar que los enlaces dentro de botones no tengan color azul por defecto */
-  a {
-    color: inherit;
-    text-decoration: none;
+  body.admin-panel main[data-admin-main] {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background-color: #0a0a0a;
   }
 
-  a:visited {
-    color: inherit;
-  }
-
-  a:hover {
-    color: inherit;
-  }
-
-  a:active {
-    color: inherit;
-  }
-
-  /* Específicamente para enlaces que contienen botones - forzar color negro cuando el botón tiene bg-black */
-  a button[class*="bg-black"],
-  a button[class*="bg-gray-900"] {
-    background-color: var(--black-custom) !important;
-    color: #ffffff !important;
-  }
-
-  a button[class*="bg-black"] *,
-  a button[class*="bg-gray-900"] * {
-    color: #ffffff !important;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
-
-  /* Glass effect utilities */
-  .glass-card {
-    @apply backdrop-blur-lg border border-white/20 shadow-lg;
-    background-color: rgba(245, 244, 242, 0.6) !important;
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-8;
   }
 
-  .glass-button-dark {
-    @apply backdrop-blur-xl transition-all duration-500 shadow-glass;
-    background: linear-gradient(135deg,
-        rgba(255, 255, 255, 0.25) 0%,
-        rgba(255, 255, 255, 0.15) 50%,
-        rgba(255, 255, 255, 0.1) 100%) !important;
-    backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.4) !important;
-    color: #ffffff !important;
-    position: relative;
-    overflow: hidden;
-    box-shadow:
-      0 8px 32px 0 rgba(var(--black-custom-rgb), 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-      0 0 0 1px rgba(255, 255, 255, 0.1);
+  /* Páginas interiores: hueco para la cabecera fija. */
+  .page {
+    @apply wrap pb-24 pt-32 md:pb-32 md:pt-40;
   }
 
-  .glass-button-dark::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg,
-        transparent,
-        rgba(255, 255, 255, 0.3),
-        transparent);
-    transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 1;
+  .title {
+    @apply text-balance text-4xl font-medium leading-[1.1] tracking-[-0.04em] md:text-[3.25rem];
   }
 
-  .glass-button-dark>* {
-    position: relative;
-    z-index: 2;
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-center font-medium transition-colors disabled:opacity-60;
   }
 
-  .glass-button-dark:hover::before {
-    left: 100%;
+  .btn-dark {
+    @apply btn bg-black text-white hover:bg-[#3a3a3a];
   }
 
-  .glass-button-dark:hover {
-    background: linear-gradient(135deg,
-        rgba(255, 255, 255, 0.35) 0%,
-        rgba(255, 255, 255, 0.25) 50%,
-        rgba(255, 255, 255, 0.2) 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.6) !important;
-    color: #ffffff !important;
-    box-shadow:
-      0 16px 48px 0 rgba(var(--black-custom-rgb), 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.5),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.2),
-      0 0 0 1px rgba(255, 255, 255, 0.2);
+  .btn-light {
+    @apply btn bg-white text-black hover:bg-[#e6e4e0];
   }
 
-  .glass-button-dark:active {
-    transition-duration: 0.1s;
+  .btn-line {
+    @apply btn border border-current hover:bg-black/5;
   }
 
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .field {
+    @apply mt-2 min-h-12 w-full rounded-lg border border-[#8b8884] bg-white px-4 py-3 text-base text-black placeholder:text-[#6b6966] aria-[invalid=true]:border-[#a3261d];
   }
 
-  /* Glass shadows */
-  .shadow-glass {
-    box-shadow:
-      0 8px 32px 0 rgba(var(--black-custom-rgb), 0.1),
-      0 4px 16px 0 rgba(var(--black-custom-rgb), 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  .text-soft {
+    color: #5a5855;
   }
-
-  .shadow-glass-lg {
-    box-shadow:
-      0 25px 50px -12px rgba(var(--black-custom-rgb), 0.15),
-      0 12px 24px 0 rgba(var(--black-custom-rgb), 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  }
-
-
-  /* Performance optimizations for INP */
-  .optimize-interactions {
-    will-change: transform;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    perspective: 1000px;
-  }
-
-  .fast-transitions {
-    transition-duration: 150ms;
-    transition-timing-function: ease-out;
-  }
-
-  .touch-optimized {
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  /* Variable global para altura del header calculada por JS */
-  :root {
-    --header-height: 0px;
-  }
-
-  /* Accessibility: Respect user's motion preferences */
-  @media (prefers-reduced-motion: reduce) {
-
-    .animate-fade-in,
-    .animate-slide-up,
-    .animate-scale,
-    .transition-all,
-    .transition-colors,
-    .transition-transform,
-    .transition-opacity {
-      animation: none !important;
-      transition: none !important;
-    }
-
-    /* Keep essential transitions for focus states */
-    *:focus-visible {
-      transition: outline 0.15s ease-out !important;
-    }
-  }
-
-
-  /* Line clamp utilities for text truncation */
-  .line-clamp-1 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-  }
-
-  .line-clamp-2 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .line-clamp-3 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
-
-}
-
-/* Forzar Inter en todos los botones - Máxima prioridad */
-button,
-a[role="button"],
-[role="button"],
-.btn,
-button *,
-a[role="button"] *,
-[role="button"] * {
-  font-family: "Inter", sans-serif !important;
-}
-
-/* Estilos para elementos del menú hamburguesa */
-.hamburger-menu-item {
-  position: relative;
-  transition: all 0.3s ease;
-}
-
-.hamburger-menu-item:hover {
-  transform: translateX(10px);
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-}
-
-.hamburger-menu-item::before {
-  content: '';
-  position: absolute;
-  left: -20px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 0;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.6);
-  transition: width 0.3s ease;
-}
-
-.hamburger-menu-item:hover::before {
-  width: 15px;
 }

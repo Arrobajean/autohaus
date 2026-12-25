@@ -1,54 +1,20 @@
-import { Car } from "@/types";
-import { CARS_DATA } from "./carsData";
+import type { Car } from "@/types";
 
-/**
- * Funciones helper para trabajar con los datos de coches
- * Separadas de los datos para mantener responsabilidades claras
- */
+/** «Lamborghini Huracán STO» → `lamborghini-huracan-sto`. */
+export const generateCarSlug = (car: Pick<Car, "make" | "model">) =>
+  `${car.make} ${car.model}`
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-");
 
-/**
- * Genera un slug a partir del nombre del coche
- * @param car - Objeto Car del cual generar el slug
- * @returns Slug generado (ej: "mercedes-benz-amg-gt-r")
- */
-export const generateCarSlug = (car: Car): string => {
-  return `${car.make}-${car.model}`.toLowerCase().replace(/\s+/g, "-");
-};
-
-/**
- * Obtiene un coche por su ID
- * @param id - ID del coche a buscar
- * @returns El coche encontrado o undefined si no existe
- */
-export const getCarById = (id: string): Car | undefined => {
-  return CARS_DATA.find((car) => car.id === id);
-};
-
-/**
- * Obtiene un coche por su slug
- * @param slug - Slug del coche a buscar
- * @returns El coche encontrado o undefined si no existe
- */
-export const getCarBySlug = (slug: string): Car | undefined => {
-  return CARS_DATA.find((car) => generateCarSlug(car) === slug);
-};
-
-/**
- * Obtiene todos los coches disponibles (status === "available")
- * @returns Array de coches disponibles
- */
-export const getAvailableCars = (): Car[] => {
-  return CARS_DATA.filter((car) => car.status === "available");
-};
-
-/**
- * Obtiene coches filtrados por categoría
- * @param category - Categoría a filtrar (luxury, suv, premium, etc.)
- * @returns Array de coches que pertenecen a la categoría especificada
- */
-export const getCarsByCategory = (category: string): Car[] => {
-  return CARS_DATA.filter(
-    (car) => car.category?.toLowerCase() === category.toLowerCase()
-  );
-};
-
+/** Otros coches parecidos: primero la misma categoría y, dentro de ella, los de precio más cercano. */
+export const similarCars = (current: Car, cars: Car[], limit = 3) =>
+  cars
+    .filter((car) => car.id !== current.id)
+    .sort(
+      (a, b) =>
+        Number(b.category === current.category) - Number(a.category === current.category) ||
+        Math.abs(a.price - current.price) - Math.abs(b.price - current.price),
+    )
+    .slice(0, limit);

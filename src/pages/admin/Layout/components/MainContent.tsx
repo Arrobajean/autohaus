@@ -1,5 +1,4 @@
 import { Outlet } from "react-router-dom";
-import { PageTransition } from "@/components/common/PageTransition";
 
 export const MainContent = () => {
   return (
@@ -22,9 +21,7 @@ export const MainContent = () => {
           maxHeight: '100%'
         }}
       >
-        <PageTransition>
-          <Outlet />
-        </PageTransition>
+        <Outlet />
       </div>
     </main>
   );

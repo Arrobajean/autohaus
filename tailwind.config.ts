@@ -1,11 +1,9 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
   content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
     "./src/**/*.{ts,tsx}",
   ],
   prefix: "",
@@ -68,18 +66,8 @@ export default {
         },
         offwhite: {
           DEFAULT: "#F5F4F2",
-          light: "#F5F4F2",
-          cararra: "#F5F4F2",
         },
         black: "var(--black-custom)",
-      },
-      backdropBlur: {
-        xs: "2px",
-        "3xl": "64px",
-      },
-      backdropSaturate: {
-        25: ".25",
-        75: ".75",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -123,23 +111,14 @@ export default {
             transform: "translateY(0)",
           },
         },
-        "glass-shine": {
-          "0%": {
-            transform: "translateX(-100%)",
-          },
-          "100%": {
-            transform: "translateX(100%)",
-          },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in": "fade-in 0.6s ease-out",
         "slide-up": "slide-up 0.8s ease-out",
-        "glass-shine": "glass-shine 2s ease-in-out infinite",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate],
 } satisfies Config;

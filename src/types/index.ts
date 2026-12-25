@@ -16,11 +16,11 @@ export interface Car {
   status: "available" | "sold" | "reserved";
   featured?: boolean; // Si el coche aparece en la sección de destacados del landing
   showFinancedPrice?: boolean; // Si se muestra el precio financiado en la vista detallada
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
   // Especificaciones técnicas
   topSpeed?: number; // km/h
-  power?: number; // hp
+  power?: number; // CV
   acceleration?: number; // 0-100 km/h en segundos
   exterior?: string;
   interior?: string;
@@ -49,10 +49,8 @@ export interface SEOSettings {
 }
 
 export interface HomepageSectionsEnabled {
-  trustedBrands: boolean;
   featuredVehicles: boolean;
   whyChoose: boolean;
-  stats: boolean;
   reviews: boolean;
   faq: boolean;
 }

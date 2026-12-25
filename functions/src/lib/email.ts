@@ -49,8 +49,9 @@ export function isValidContact(d: ContactData): boolean {
   const telefono = clip(d.telefono ?? d.phone ?? "", 40);
   const mensaje = clip(d.mensaje ?? d.message ?? "", 10000);
   if (nombre.trim().length < 2 || nombre.length > 120) return false;
-  if (!EMAIL_RE.test(email.trim())) return false;
-  if (!/^[0-9\s\-+]{7,30}$/.test(telefono.trim())) return false;
+  if (!email.trim() && !telefono.trim()) return false;
+  if (email.trim() && !EMAIL_RE.test(email.trim())) return false;
+  if (telefono.trim() && !/^[0-9\s\-+]{7,30}$/.test(telefono.trim())) return false;
   if (mensaje.trim().length === 0 || mensaje.length > 5000) return false;
   return true;
 }

@@ -1,5 +1,5 @@
 import { ChevronUp, ChevronDown, ChevronsUpDown } from "lucide-react";
-import { SortField, SortDirection } from "../../helpers/carsListHelpers";
+import { SortField, SortDirection } from "../helpers/carsListHelpers";
 
 interface SortIconProps {
   field: Exclude<SortField, null>;

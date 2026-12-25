@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#16a34a",
-  "background_color": "#ffffff",
+  "theme_color": "#F5F4F2",
+  "background_color": "#F5F4F2",
   "display": "standalone"
 }

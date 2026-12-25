@@ -1,87 +1,55 @@
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { lazy, Suspense } from "react";
-import { AuthProvider } from "@/context/AuthContext";
-import { ProtectedRoute } from "@/components/routing";
-import { useLenis } from "@/hooks";
-import { ScrollToTop } from "@/components/common/ScrollToTop";
+import { lazy, Suspense, useEffect } from "react";
+import { HelmetProvider } from "react-helmet-async";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import PublicLayout from "@/components/site/PublicLayout";
+import About from "@/pages/site/About";
+import CarDetail from "@/pages/site/CarDetail";
+import Cars from "@/pages/site/Cars";
+import Contact from "@/pages/site/Contact";
+import Financing from "@/pages/site/Financing";
+import Home from "@/pages/site/Home";
+import NotFound from "@/pages/site/NotFound";
+import Notice from "@/pages/site/Notice";
 
-// Lazy load layouts
-const PublicLayout = lazy(() => import("@/components/layout/PublicLayout"));
+// El panel arrastra Firebase entero: solo se descarga al entrar en él.
+const AdminApp = lazy(() => import("@/pages/admin/AdminApp"));
+const CarPreview = lazy(() => import("@/pages/site/CarPreview"));
 
-// Lazy load public pages
-const Index = lazy(() => import("@/pages/site/home"));
-const Cars = lazy(() => import("@/pages/site/cars"));
-const CarDetail = lazy(() => import("@/pages/site/cars/detail"));
-const CarDetailPreview = lazy(() => import("@/pages/site/cars/preview"));
-const Contact = lazy(() => import("@/pages/site/contact"));
-const Services = lazy(() => import("@/pages/site/services"));
-const About = lazy(() => import("@/pages/site/about"));
-
-// Lazy load admin pages
-const Login = lazy(() => import("@/pages/admin/pages/Login"));
-const AdminLayout = lazy(() => import("@/pages/admin/layout/Layout"));
-const Dashboard = lazy(() => import("@/pages/admin/pages/Dashboard"));
-const UsersList = lazy(() => import("@/pages/admin/pages/Users"));
-const CarsList = lazy(() => import("@/pages/admin/pages/Cars"));
-const CarForm = lazy(() => import("@/pages/admin/pages/CarForm"));
-const Settings = lazy(() => import("@/pages/admin/pages/Settings"));
-const Profile = lazy(() => import("@/pages/admin/pages/Profile"));
-
-// Loading fallback component
-const PageLoader = () => (
-  <div className="flex items-center justify-center min-h-screen">
-    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-  </div>
-);
-
-const queryClient = new QueryClient();
-
-const App = () => {
-  useLenis();
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <TooltipProvider>
-          <Toaster />
-          <BrowserRouter>
-            <ScrollToTop />
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                {/* Public Routes */}
-                <Route element={<PublicLayout />}>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/coches" element={<Cars />} />
-                  <Route path="/coches/:slug" element={<CarDetail />} />
-                  <Route path="/preview/coche" element={<CarDetailPreview />} />
-                  <Route path="/servicios" element={<Services />} />
-                  <Route path="/nosotros" element={<About />} />
-                  <Route path="/contacto" element={<Contact />} />
-                </Route>
-
-                {/* Admin Routes */}
-                <Route path="/admin/login" element={<Login />} />
-                <Route path="/admin" element={<ProtectedRoute />}>
-                  <Route element={<AdminLayout />}>
-                    <Route index element={<Dashboard />} />
-                    <Route path="cars" element={<CarsList />} />
-                    <Route path="cars/new" element={<CarForm />} />
-                    <Route path="cars/:id" element={<CarForm />} />
-                    <Route path="users" element={<UsersList />} />
-                    <Route path="profile" element={<Profile />} />
-                    <Route path="settings" element={<Settings />} />
-                  </Route>
-                </Route>
-              </Routes>
-            </Suspense>
-          </BrowserRouter>
-        </TooltipProvider>
-      </AuthProvider>
-    </QueryClientProvider>
-  );
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    // Con llaves: en Chrome reciente `scrollTo` devuelve una promesa y React la tomaría por la limpieza.
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
 };
 
-export default App;
+export default function App() {
+  return (
+    <HelmetProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Suspense fallback={<p className="grid min-h-dvh place-items-center">Cargando…</p>}>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/coches" element={<Cars />} />
+              <Route path="/coches/:slug" element={<CarDetail />} />
+              <Route path="/financiacion" element={<Financing />} />
+              <Route path="/nosotros" element={<About />} />
+              <Route path="/contacto" element={<Contact />} />
+              <Route path="/aviso" element={<Notice />} />
+              <Route path="/servicios" element={<Navigate to="/financiacion" replace />} />
+              {["/aviso-legal", "/politica-privacidad", "/politica-cookies", "/privacy"].map((path) => (
+                <Route key={path} path={path} element={<Navigate to="/aviso" replace />} />
+              ))}
+              <Route path="*" element={<NotFound />} />
+            </Route>
+            <Route path="/preview/coche" element={<CarPreview />} />
+            <Route path="/admin/*" element={<AdminApp />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </HelmetProvider>
+  );
+}

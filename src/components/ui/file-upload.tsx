@@ -236,9 +236,7 @@ function useStoreContext(consumerName: string) {
 function useStore<T>(selector: (state: StoreState) => T): T {
   const store = useStoreContext("useStore");
 
-  const lastValueRef = useLazyRef<{ value: T; state: StoreState } | null>(
-    () => null,
-  );
+  const lastValueRef = React.useRef<{ value: T; state: StoreState } | null>(null);
 
   const getSnapshot = React.useCallback(() => {
     const state = store.getState();
