@@ -51,7 +51,6 @@ export interface SEOSettings {
 export interface HomepageSectionsEnabled {
   featuredVehicles: boolean;
   whyChoose: boolean;
-  reviews: boolean;
   faq: boolean;
 }
 

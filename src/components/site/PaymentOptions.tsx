@@ -18,16 +18,14 @@ const options = [
 
 export default function PaymentOptions() {
   return (
-    <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
+    <ul>
       {options.map(({ title, text, image }) => (
-        <article key={title} className="overflow-hidden rounded-2xl bg-white">
-          <img src={image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
-          <div className="p-6 md:p-7">
-            <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
-            <p className="text-soft mt-3 text-pretty leading-relaxed">{text}</p>
-          </div>
-        </article>
+        <li key={title} className="lane">
+          <h3 className="font-display text-[clamp(3rem,7.4vw,7.5rem)] leading-[0.86]">{title}</h3>
+          <p className="max-w-[36ch] self-end text-pretty text-xl leading-snug">{text}</p>
+          <img src={image} alt="" loading="lazy" className="h-64 w-full object-cover md:h-full md:min-h-72" />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

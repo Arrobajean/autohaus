@@ -41,7 +41,7 @@ export default function DemoNotice({ business }: { business: string }) {
             Esta web es un ejemplo. La próxima puede ser la tuya.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-white/80">
-            {business} no existe: los coches, los precios, las opiniones y los datos de contacto son de muestra, y aquí no se envía
+            {business} no existe: los coches, los precios y los datos de contacto son de muestra, y aquí no se envía
             ni se guarda nada. En tu web, tus clientes te escribirían a ti.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">

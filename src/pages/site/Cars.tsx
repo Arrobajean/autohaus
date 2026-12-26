@@ -23,7 +23,7 @@ export default function Cars() {
   return (
     <>
       <Seo title="Coches · AutoHaus" description="Todos los coches disponibles, con precio, kilómetros y cuota." />
-      <div className="page">
+      <div className="page-top bg-asphalt text-white">
         <PageTitle title="Coches">Todos con el precio a la vista. Entra en uno para calcular tu cuota o pedir cita.</PageTitle>
 
         {status === "loading" && <p className="mt-12 text-lg">Cargando el catálogo…</p>}
@@ -32,7 +32,7 @@ export default function Cars() {
         )}
         {status === "ready" && (
           <>
-            <div className="mb-8 mt-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="mt-12 flex flex-col gap-6 md:mt-20 lg:flex-row lg:items-center lg:justify-between">
               <div role="group" aria-label="Filtrar por marca" className="flex flex-wrap gap-2">
                 {["", ...makes].map((option) => (
                   <button
@@ -40,28 +40,28 @@ export default function Cars() {
                     type="button"
                     aria-pressed={make === option}
                     onClick={() => setMake(option)}
-                    className="min-h-11 rounded-full bg-white px-5 font-medium transition-colors hover:bg-[#e6e4e0] aria-pressed:bg-black aria-pressed:text-white"
+                    className="chip"
                   >
                     {option || "Todas las marcas"}
                   </button>
                 ))}
               </div>
-              <label className="flex shrink-0 items-center gap-3">
+              <label className="flex shrink-0 items-center gap-3 text-lg">
                 Ordenar
-                <select value={order} onChange={(event) => setOrder(event.target.value)} className="field mt-0 w-auto py-2">
+                <select value={order} onChange={(event) => setOrder(event.target.value)} className="field mt-0 w-auto text-ink">
                   {Object.entries(orders).map(([value, { label }]) => (
                     <option key={value} value={value}>{label}</option>
                   ))}
                 </select>
               </label>
             </div>
-            <p role="status" className="text-soft mb-6">
+            <p role="status" className="mb-6 mt-8 text-lg">
               {shown.length === 1 ? "1 coche" : `${shown.length} coches`}
             </p>
-            <CarGrid cars={shown} />
           </>
         )}
       </div>
+      <CarGrid cars={shown} />
     </>
   );
 }

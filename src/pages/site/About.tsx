@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Button from "@/components/site/Button";
 import PageTitle from "@/components/site/PageTitle";
 import Seo from "@/components/Seo";
 
@@ -12,31 +12,34 @@ export default function About() {
   return (
     <>
       <Seo title="Nosotros · AutoHaus" description="Compramos, revisamos y vendemos coches deportivos en Madrid." />
-      <div className="page">
+      <div className="page-top">
         <PageTitle title="Pocos coches, bien elegidos">
           Compramos, revisamos y vendemos deportivos en Madrid. Tenemos los que podemos cuidar, y quien te atiende conoce cada uno.
         </PageTitle>
-        <div className="mt-12 grid gap-5 md:grid-cols-[1.7fr_1fr]">
-          <img
-            src="/images/autos/porsche-911-gt3-touring.webp"
-            alt="Porsche 911 GT3 Touring gris en una carretera de montaña"
-            className="aspect-[4/3] w-full rounded-3xl object-cover md:h-full"
-          />
-          <img
-            src="/images/autos/lamborghini-huracan-sto-2.webp"
-            alt="Parte trasera de un Lamborghini Huracán STO azul y naranja"
-            className="aspect-[4/3] w-full rounded-3xl object-cover md:aspect-[3/4]"
-          />
+      </div>
+      <img
+        src="/images/autos/porsche-911-gt3-touring.webp"
+        alt="Porsche 911 GT3 Touring gris en una carretera de montaña"
+        className="h-[78vw] w-full object-cover md:h-[56vw]"
+      />
+      <div className="grid gap-12 px-[--m] py-[--air] lg:grid-cols-[1fr_2fr] lg:gap-20">
+        <img
+          src="/images/autos/lamborghini-huracan-sto-2.webp"
+          alt="Parte trasera de un Lamborghini Huracán STO azul y naranja"
+          loading="lazy"
+          className="h-[110vw] w-full object-cover lg:sticky lg:top-28 lg:h-[80svh]"
+        />
+        <div>
+          <dl>
+            {promises.map(([title, text]) => (
+              <div key={title} className="border-t-2 border-ink py-10 lg:pb-24">
+                <dt className="text-balance font-display text-[clamp(3rem,6.4vw,6.5rem)] leading-[0.88]">{title}</dt>
+                <dd className="mt-5 max-w-[44ch] text-pretty text-xl leading-snug md:text-2xl">{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <Button to="/coches">Ver los coches</Button>
         </div>
-        <dl className="mt-16 grid gap-10 md:mt-20 md:grid-cols-3">
-          {promises.map(([title, text]) => (
-            <div key={title} className="border-t border-black pt-6">
-              <dt className="text-2xl font-semibold tracking-tight">{title}</dt>
-              <dd className="text-soft mt-3 text-lg leading-relaxed">{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link to="/coches" className="btn-dark mt-14">Ver los coches</Link>
       </div>
     </>
   );

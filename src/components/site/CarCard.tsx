@@ -1,43 +1,37 @@
 import { Link } from "react-router-dom";
 import { generateCarSlug } from "@/data/carsHelpers";
 import { sampleMonthlyPayment } from "@/lib/finance";
-import { euros, km } from "@/lib/format";
+import { euros, km, thousands } from "@/lib/format";
 import type { Car } from "@/types";
+import Plate from "./Plate";
 
-export default function CarCard({ car }: { car: Car }) {
+/** Un coche en su plaza. La matrícula es el precio y monta sobre la foto, como en el parachoques. */
+function Bay({ car }: { car: Car }) {
   return (
-    <Link to={`/coches/${generateCarSlug(car)}`} className="group flex flex-col overflow-hidden rounded-2xl bg-white">
-      <div className="aspect-[4/3] overflow-hidden bg-[#e6e4e0]">
-        {car.images[0] && (
-          <img
-            src={car.images[0]}
-            alt=""
-            loading="lazy"
-            className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-        )}
-      </div>
-      <div className="flex grow flex-col p-5 md:p-6">
-        <h3 className="text-xl font-semibold tracking-tight md:text-2xl">
-          {car.make} {car.model}
-        </h3>
-        <p className="text-soft mt-1">
-          {car.year} · {km(car.mileage)}{car.power ? ` · ${car.power} CV` : ""}
-        </p>
-        <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-4 pt-6">
-          <span className="text-2xl font-semibold tracking-tight">{euros(car.price)}</span>
-          <span className="text-soft">desde {euros(sampleMonthlyPayment(car.price))} al mes</span>
-        </p>
-      </div>
+    <Link to={`/coches/${generateCarSlug(car)}`} className="bay group">
+      <span className="bay-photo">
+        {car.images[0] && <img src={car.images[0]} alt="" loading="lazy" />}
+      </span>
+      <Plate value={thousands(car.price)} unit="€" label={euros(car.price)} className="bay-plate" />
+      <h3 className="mt-5 text-balance font-display text-[clamp(2rem,3.4vw,3.4rem)] leading-[0.95]">
+        {car.make} {car.model}
+      </h3>
+      <p className="mt-3 flex flex-wrap gap-x-5 text-lg text-white/80">
+        <span>{car.year}</span>
+        <span>{km(car.mileage)}</span>
+        {car.power && <span>{car.power} CV</span>}
+        <span>desde {euros(sampleMonthlyPayment(car.price))} al mes</span>
+      </p>
     </Link>
   );
 }
 
+/** Los coches, aparcados: asfalto y líneas blancas entre plaza y plaza. */
 export function CarGrid({ cars }: { cars: Car[] }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+    <div className="parking">
       {cars.map((car) => (
-        <CarCard key={car.id} car={car} />
+        <Bay key={car.id} car={car} />
       ))}
     </div>
   );

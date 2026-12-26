@@ -1,15 +1,13 @@
-import { Link } from "react-router-dom";
+import Button from "@/components/site/Button";
 import PageTitle from "@/components/site/PageTitle";
 import Seo from "@/components/Seo";
 
 export default function NotFound() {
   return (
-    <>
+    <div className="page-top pb-[--air]">
       <Seo title="No encontrado · AutoHaus" description="Esta página no existe." />
-      <div className="page">
-        <PageTitle title="Aquí no hay nada">Puede que el coche ya se haya vendido o que la dirección esté mal escrita.</PageTitle>
-        <Link to="/coches" className="btn-dark mt-10">Ver los coches disponibles</Link>
-      </div>
-    </>
+      <PageTitle title="Esta plaza está vacía">Puede que el coche ya se haya vendido o que la dirección esté mal escrita.</PageTitle>
+      <Button to="/coches" className="mt-12">Ver los coches disponibles</Button>
+    </div>
   );
 }

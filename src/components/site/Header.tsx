@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import Button from "./Button";
+import Plate from "./Plate";
 
 const links = [
   { label: "Coches", to: "/coches" },
@@ -9,17 +10,10 @@ const links = [
   { label: "Contacto", to: "/contacto" },
 ];
 
+/** Cabecera: el nombre en su matrícula y, al lado, los enlaces. En el móvil, el menú ocupa la pantalla entera. */
 export default function Header() {
   const { pathname } = useLocation();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -34,34 +28,26 @@ export default function Header() {
     };
   }, [open]);
 
-  const solid = scrolled || open || pathname !== "/";
-
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${solid ? "bg-offwhite text-black" : "text-white"}`}>
+    <header>
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-full focus:bg-black focus:px-5 focus:py-3 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-ink"
       >
         Saltar al contenido
       </a>
-      <div className="wrap flex h-20 items-center justify-between">
-        <Link to="/" aria-label="AutoHaus, inicio" className="text-xl font-bold tracking-tight">
-          AutoHaus
+      <div className="site-bar">
+        <Link to="/" aria-label="AutoHaus, inicio" className="pointer-events-auto text-[2.6rem]">
+          <Plate value="AutoHaus" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-9 md:flex">
+        <nav aria-label="Principal" className="site-links">
           {links.map(({ label, to }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) => `py-3 font-medium underline-offset-8 hover:underline ${isActive ? "underline" : ""}`}
-            >
+            <NavLink key={to} to={to} className={({ isActive }) => (isActive ? "is-active" : "")}>
               {label}
             </NavLink>
           ))}
-          <Link to="/contacto" className={solid ? "btn-dark" : "btn-light"}>
-            Reserva tu cita
-          </Link>
+          <Button to="/contacto" className="ml-3">Reserva tu cita</Button>
         </nav>
 
         <button
@@ -70,27 +56,22 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="menu-movil"
           aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          className="-mr-3 grid size-12 place-items-center md:hidden"
+          className="burger"
         >
-          {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          <span />
+          <span />
         </button>
       </div>
 
-      <nav id="menu-movil" aria-label="Principal" hidden={!open} className="h-[calc(100dvh-5rem)] overflow-y-auto bg-offwhite md:hidden">
-        <ul className="wrap pt-4">
-          {links.map(({ label, to }) => (
-            <li key={to} className="border-b border-black/15">
-              <Link to={to} className="block py-5 text-3xl font-medium tracking-tight">
-                {label}
-              </Link>
+      <nav id="menu-movil" aria-label="Principal, móvil" data-open={open} className="menu">
+        <ul>
+          {links.map(({ label, to }, index) => (
+            <li key={to} style={{ "--i": index } as React.CSSProperties}>
+              <Link to={to} className="block py-2 font-display text-[clamp(3.5rem,19vw,6rem)] leading-[0.95]">{label}</Link>
             </li>
           ))}
         </ul>
-        <div className="wrap pt-8">
-          <Link to="/contacto" className="btn-dark w-full">
-            Reserva tu cita
-          </Link>
-        </div>
+        <Button to="/contacto" tone="white" className="self-start">Reserva tu cita</Button>
       </nav>
     </header>
   );

@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import Icon from "@/components/site/Icon";
 import PageTitle from "@/components/site/PageTitle";
 import Seo from "@/components/Seo";
 import { generateCarSlug } from "@/data/carsHelpers";
@@ -61,13 +62,13 @@ export default function Contact() {
   return (
     <>
       <Seo title="Reserva tu cita · AutoHaus" description="Elige coche y día para verlo y probarlo en Madrid." />
-      <div className="page">
+      <div className="page-top pb-[--air]">
         <PageTitle title="Reserva tu cita">Elige coche y día. Te llamamos para confirmar la hora.</PageTitle>
 
-        <div className="mt-12 grid gap-14 lg:grid-cols-[1.5fr_1fr] lg:gap-24">
+        <div className="mt-14 grid gap-16 md:mt-24 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
           <form onSubmit={onSubmit} noValidate className="grid gap-6 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label htmlFor="coche" className="font-medium">Coche que quieres ver</label>
+              <label htmlFor="coche" className="text-lg font-semibold">Coche que quieres ver</label>
               <select {...bind("coche")}>
                 <option value="">Todavía no lo sé</option>
                 {cars.map((car) => (
@@ -91,13 +92,14 @@ export default function Contact() {
               </select>
             </Field>
             <div className="sm:col-span-2">
-              <label htmlFor="comentario" className="font-medium">Algo más (opcional)</label>
+              <label htmlFor="comentario" className="text-lg font-semibold">Algo más (opcional)</label>
               <textarea rows={4} placeholder="Por ejemplo: entrego un BMW Serie 3 de 2018 con 90.000 km" {...bind("comentario")} />
             </div>
             <input {...bind("website")} tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
             <div className="sm:col-span-2">
-              <button type="submit" disabled={status === "sending"} className="btn-dark w-full sm:w-auto">
+              <button type="submit" disabled={status === "sending"} className="btn btn-blue">
                 {status === "sending" ? "Enviando…" : "Reservar cita"}
+                <span className="btn-band"><Icon name="arrow" /></span>
               </button>
               <p className="text-soft mt-4">
                 Usamos tus datos solo para confirmar la cita.{" "}
@@ -110,7 +112,7 @@ export default function Contact() {
           </form>
 
           <address className="not-italic">
-            <dl className="border-t border-black/15">
+            <dl className="border-t-2 border-ink">
               <Row label="Teléfono"><a href={company.phoneHref} className="underline-offset-4 hover:underline">{company.phone}</a></Row>
               <Row label="Correo"><a href={`mailto:${company.email}`} className="underline-offset-4 hover:underline">{company.email}</a></Row>
               <Row label="Dirección">{company.address}</Row>
@@ -126,7 +128,7 @@ export default function Contact() {
 function Field(props: { name: string; label: string; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={props.name} className="font-medium">{props.label}</label>
+      <label htmlFor={props.name} className="text-lg font-semibold">{props.label}</label>
       {props.children}
       {props.error && <p id={`error-${props.name}`} className="mt-2 text-[#a3261d]">{props.error}</p>}
     </div>
@@ -135,9 +137,9 @@ function Field(props: { name: string; label: string; error?: string; children: R
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-b border-black/15 py-4">
+    <div className="border-b-2 border-ink py-5">
       <dt className="text-soft">{label}</dt>
-      <dd className="mt-1 text-lg font-medium">{children}</dd>
+      <dd className="mt-1 text-xl font-semibold">{children}</dd>
     </div>
   );
 }

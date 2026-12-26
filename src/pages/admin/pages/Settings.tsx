@@ -318,7 +318,6 @@ const Settings = () => {
                     {[
                       { id: 'featuredVehicles', label: 'Coches destacados' },
                       { id: 'whyChoose', label: 'Formas de pagarlo' },
-                      { id: 'reviews', label: 'Reseñas' },
                       { id: 'faq', label: 'Preguntas Frecuentes' },
                     ].map((section) => (
                       <div key={section.id} className="flex flex-col items-center justify-between p-3 rounded-xl border border-[#2a2a2a] bg-[#0a0a0a] gap-3 hover:border-gray-700 transition-colors">

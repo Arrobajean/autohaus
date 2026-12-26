@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        inter: ["Inter", "sans-serif"],
+        sans: ["Barlow", "system-ui", "sans-serif"],
+        display: ["Barlow Condensed", "Arial Narrow", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -64,11 +64,14 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        offwhite: {
-          DEFAULT: "#F5F4F2",
-        },
+        silver: "#E8EAEB",
+        asphalt: "#17191B",
+        ink: "#121416",
+        /** Azul de la franja europea de la matrícula: marca, botones y enlaces. */
+        euro: "#0B45C4",
         black: "var(--black-custom)",
       },
+      transitionTimingFunction: { spring: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
